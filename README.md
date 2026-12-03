@@ -22,7 +22,7 @@ dela.
 | Angular Material | 22.3.0 |
 | Angular CDK | 22.3.0 |
 | TypeScript | 6.0.3 |
-| Vitest | 5.1.1 |
+| Vitest | 5.1.2 |
 
 <!-- versoes:fim -->
 
