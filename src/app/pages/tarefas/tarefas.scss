@@ -2,6 +2,22 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+
+  // A partir de 640px a tela ocupa exatamente a altura da janela, como um quadro do Trello: o
+  // topo fica com o que precisa, em quantas linhas os filtros quebrarem, e o quadro com o resto.
+  // A conta tira o cabeçalho, os 2rem de respiro em cima e os 6rem de baixo (os 4rem da reserva
+  // do botão flutuante e os 2rem do pé da página). Assim a página não rola, a barra lateral do
+  // quadro fica sempre à vista, e o botão flutuante nunca cobre uma coluna.
+  //
+  // Antes o teto era da coluna, `100dvh - 15rem`, uma conta que supunha o topo numa linha só:
+  // em 768px os filtros quebravam, o quadro passava do pé da janela e o botão cobria cards.
+  //
+  // No celular a tela cresce com os cards e a página rola inteira; ver `.grupo`.
+  @media (min-width: 640px) {
+    height: calc(100dvh - var(--altura-do-cabecalho, 0px) - 8rem);
+    // Numa janela baixa demais, melhor a página rolar do que colunas de dois cards.
+    min-height: 24rem;
+  }
 }
 
 .topo {
@@ -78,6 +94,12 @@
     }
   }
 
+  // A partir de 640px o quadro ocupa o que sobra da `.tela` depois do topo.
+  @media (min-width: 640px) {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
   // Sem isto, um gesto de arrastar que não pega o card (no espaço entre eles) vira seleção de texto
   // e pinta de azul os cards e os títulos das faixas por onde o cursor passou. Vale para as
   // faixas inteiras, e não só para os cards, porque a seleção que começa num card se estende
@@ -95,12 +117,13 @@
   border-radius: 8px;
   scroll-snap-align: start;
 
-  // A partir de 640px a coluna para no pé da janela e os cards rolam por dentro dela: assim a
-  // barra de rolagem do quadro fica sempre à vista, e não embaixo do grupo mais comprido. No
-  // celular a coluna cresce com os cards e a página rola inteira; o gesto lateral basta para
-  // trocar de grupo, e uma rolagem dentro de outra, no dedo, prende o polegar.
+  // A partir de 640px a coluna para no pé do quadro e os cards rolam por dentro dela: assim a
+  // barra de rolagem do quadro fica sempre à vista, e não embaixo do grupo mais comprido. O
+  // 100% é a altura do quadro, que a `.tela` fixa. No celular a coluna cresce com os cards e a
+  // página rola inteira; o gesto lateral basta para trocar de grupo, e uma rolagem dentro de
+  // outra, no dedo, prende o polegar.
   @media (min-width: 640px) {
-    max-height: max(20rem, calc(100dvh - 15rem));
+    max-height: 100%;
   }
 
   // Vence a borda de 1px do `.vidro`, que vale também para menus e diálogos e fica como está.

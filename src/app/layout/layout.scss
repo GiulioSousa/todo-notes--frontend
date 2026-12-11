@@ -6,6 +6,11 @@
   // rolagem lateral. `clip`, e não `hidden`: não cria um contêiner de rolagem, e os elementos
   // fixos (abas, botão flutuante) continuam presos à janela.
   overflow-x: clip;
+  // A altura do cabeçalho, declarada aqui e imposta a ele logo abaixo, para quem desce na
+  // árvore poder contar com ela: a tela de tarefas preenche a janela com o quadro, e para
+  // isso precisa saber quanto o cabeçalho ocupa. São os 60px da linha (36 do conteúdo mais
+  // 0.75rem de cada lado) e os 2px da borda.
+  --altura-do-cabecalho: 3.875rem;
 }
 
 // A mesma coluna do GeFinX: max-w-5xl, com 1rem de respiro dos lados.
@@ -17,6 +22,8 @@
 }
 
 .cabecalho {
+  box-sizing: border-box;
+  height: var(--altura-do-cabecalho);
   background: var(--cor-cabecalho);
   border-bottom: var(--espessura-destaque) solid var(--cor-borda-destaque);
 }
