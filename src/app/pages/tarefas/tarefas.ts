@@ -8,6 +8,7 @@ import {
   moveItemInArray,
   transferArrayItem,
 } from '@angular/cdk/drag-drop';
+import { CdkScrollable } from '@angular/cdk/scrolling';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
@@ -98,6 +99,7 @@ export interface GrupoNaTela {
     CdkDragPlaceholder,
     CdkDropList,
     CdkDropListGroup,
+    CdkScrollable,
     MatButtonModule,
     MatButtonToggleModule,
     MatFormFieldModule,

@@ -58,8 +58,12 @@
 
   <!-- Um desenho só para os dois modos: o que muda entre eles é a chave do grupo, e ela ja
        vem resolvida em `GrupoNaTela`. Dois blocos quase iguais divergiriam no primeiro
-       ajuste de estilo. -->
-  <div class="grupos" cdkDropListGroup>
+       ajuste de estilo.
+
+       Os grupos ficam lado a lado, como as listas de um quadro do Trello, e o quadro rola na
+       horizontal. O cdkScrollable apresenta o quadro ao arrastar: sem ele, levar um card ate
+       a borda nao rola o quadro, e um grupo fora da tela nao recebe card nenhum. -->
+  <div class="grupos" cdkDropListGroup cdkScrollable>
     @for (grupo of grupos(); track grupo.chave) {
       <section class="grupo vidro" [attr.data-prioridade]="grupo.prioridade">
         <h2>

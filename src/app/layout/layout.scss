@@ -1,6 +1,11 @@
 :host {
   display: block;
   min-height: 100dvh;
+  // O quadro de tarefas sangra até as bordas da janela com 100vw, que conta a barra de
+  // rolagem vertical: sobra meia barra de cada lado, e sem o corte a página inteira ganharia
+  // rolagem lateral. `clip`, e não `hidden`: não cria um contêiner de rolagem, e os elementos
+  // fixos (abas, botão flutuante) continuam presos à janela.
+  overflow-x: clip;
 }
 
 // A mesma coluna do GeFinX: max-w-5xl, com 1rem de respiro dos lados.
