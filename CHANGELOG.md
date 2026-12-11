@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0](https://github.com/GiulioSousa/todo-notes--frontend/compare/v0.1.0...v0.2.0) (2026-12-11)
+
+
+### Novidades
+
+* **tarefas:** mostra os grupos lado a lado, como um quadro do trello ([5069b43](https://github.com/GiulioSousa/todo-notes--frontend/commit/5069b43dc3009cc20b94b5c82ee3851279be6890))
+
+
+### Correções
+
+* **tarefas:** faz o quadro preencher a altura da janela ([c370f62](https://github.com/GiulioSousa/todo-notes--frontend/commit/c370f625dfa33dbd03f76f63d6b59002384f41ab))
+
 ## 0.1.0 (2026-11-25)
 
 
